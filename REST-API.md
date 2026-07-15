@@ -14,15 +14,10 @@ Při standardním lokálním nasazení:
 http://localhost:8080/metacheck/rest/v1
 ```
 
-Interaktivní dokumentace je dostupná ve Swagger UI:
+Interaktivní dokumentace je dostupná každé instanci ve Swagger UI na adrese níže. Příklad Swagger UI [testovací aplikace](https://metacheck.inovatika.dev/api/swagger)
 
 ```text
 http://localhost:8080/metacheck/swagger/
-```
-
-Příklad Swagger UI testovací aplikace dostupný zde
-```text
-https://metacheck.inovatika.dev/api/swagger
 ```
 
 
