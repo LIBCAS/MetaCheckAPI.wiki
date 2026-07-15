@@ -1,23 +1,23 @@
 # Konfigurace
 
-## Umisteni konfigurace
+## Umístění konfigurace
 
-Aplikace nacita konfiguraci z adresare Metacheck. Adresar lze nastavit dvema zpusoby:
+Aplikace načítá konfiguraci z adresáře Metacheck. Adresář lze nastavit dvěma způsoby:
 
-| Zpusob | Priklad |
+| Způsob | Příklad |
 | --- | --- |
-| Systemova promenna | `METACHECK_HOME=/opt/metacheck` |
+| Systémová proměnná | `METACHECK_HOME=/opt/metacheck` |
 | JVM parametr | `-Dmetacheck.home=/opt/metacheck` |
 
-Vychozi nazev konfiguracniho souboru je:
+Výchozí název konfiguračního souboru je:
 
 ```text
 metacheck.cfg
 ```
 
-Pokud neni konfiguracni adresar nastaven explicitne, aplikace pouzije vychozi adresar `.metacheck` v domovskem adresari uzivatele.
+Pokud není konfigurační adresář nastaven explicitně, aplikace použije výchozí adresář `.metacheck` v domovském adresáři uživatele.
 
-## Zakladni konfigurace
+## Základní konfigurace
 
 ```properties
 metacheck.application.name=Metacheck
@@ -26,7 +26,7 @@ metacheck.application.status=running
 
 | Vlastnost | Popis |
 | --- | --- |
-| `metacheck.application.name` | Nazev aplikace vraceny v informacnim endpointu. |
+| `metacheck.application.name` | Název aplikace vracený v informačním endpointu. |
 | `metacheck.application.status` | Stav aplikace, typicky `running`. |
 
 ## ProArc
@@ -38,10 +38,10 @@ proarc.importFolder=proarc_import
 
 | Vlastnost | Popis |
 | --- | --- |
-| `proarc.connected` | Zapina rezim, kdy aplikace ocekava obrazova data ve slozce importu ProArc. |
-| `proarc.importFolder` | Relativni nebo absolutni cesta ke slozce s importovanou davkou. |
+| `proarc.connected` | Zapíná režim, kdy aplikace očekává obrazová data ve složce importu ProArc. |
+| `proarc.importFolder` | Relativní nebo absolutní cesta ke složce s importovanou dávkou. |
 
-Pokud je `proarc.importFolder` relativni, vyhodnocuje se vzhledem ke slozce konkretni davky.
+Pokud je `proarc.importFolder` relativní, vyhodnocuje se vzhledem ke složce konkrétní dávky.
 
 ## Metakat
 
@@ -54,12 +54,12 @@ metakat.pollTimeoutMs=3600000
 
 | Vlastnost | Popis |
 | --- | --- |
-| `metakat.baseUrl` | Zakladni URL sluzby Metakat. |
-| `metakat.apiKey` | API klic pro pristup ke sluzbe Metakat. |
-| `metakat.pollIntervalMs` | Interval dotazovani na stav zpracovani v milisekundach. |
-| `metakat.pollTimeoutMs` | Maximalni doba cekani na vysledek zpracovani v milisekundach. |
+| `metakat.baseUrl` | Základní URL služby Metakat. |
+| `metakat.apiKey` | API klíč pro přístup ke službě Metakat. |
+| `metakat.pollIntervalMs` | Interval dotazování na stav zpracování v milisekundách. |
+| `metakat.pollTimeoutMs` | Maximální doba čekání na výsledek zpracování v milisekundách. |
 
-## Pripony souboru
+## Přípony souborů
 
 ```properties
 file.imageExtension=.full.jpg
@@ -69,12 +69,12 @@ file.altoExtension=.xml
 file.ocrExtension=.txt
 ```
 
-Tyto hodnoty urcuji, jak aplikace preklada zdrojovy obraz na ALTO XML, nahled a miniaturu.
+Tyto hodnoty určují, jak aplikace překládá zdrojový obraz na ALTO XML, náhled a miniaturu.
 
-| Typ | Vychozi pripona |
+| Typ | Výchozí přípona |
 | --- | --- |
-| Originalni obraz | `.full.jpg` |
-| Nahled | `.preview.jpg` |
+| Originální obraz | `.full.jpg` |
+| Náhled | `.preview.jpg` |
 | Miniatura | `.thumb.jpg` |
 | ALTO XML | `.xml` |
 | OCR text | `.txt` |
@@ -91,9 +91,9 @@ metacheck.elements.title=title, subTitle
 metacheck.elements.volume=partNumber, partName, dateIssued, startDate, endDate, title, subTitle, edition, placeTerm, publisher, manufacturePublisher, manufacturePlaceTerm, author, illustrator, translator, editor, seriesName, seriesNumber
 ```
 
-Hodnoty definují pole zobrazovana nebo editovatelna pro jednotlive typy objektu.
+Hodnoty definují pole zobrazovaná nebo editovatelná pro jednotlivé typy objektů.
 
-## Klientska konfigurace
+## Klientská konfigurace
 
 ```properties
 metacheck.client.configPath=./metacheckClient.json
@@ -105,9 +105,9 @@ Soubor je vystaven endpointem:
 GET /rest/v1/application/clientConfig
 ```
 
-Relativni cesta se vyhodnocuje vuci konfiguracnimu adresari Metacheck.
+Relativní cesta se vyhodnocuje vůči konfiguračnímu adresáři Metacheck.
 
-## Priklad minimalni konfigurace
+## Příklad minimální konfigurace
 
 ```properties
 metacheck.application.name=Metacheck
@@ -129,4 +129,3 @@ file.ocrExtension=.txt
 
 metacheck.client.configPath=./metacheckClient.json
 ```
-

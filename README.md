@@ -1,21 +1,21 @@
-# Navrh GitHub wiki
+# Návrh GitHub wiki
 
-Tato slozka obsahuje pripraveny Markdown obsah pro GitHub wiki projektu MetacheckAPI.
+Tato složka obsahuje připravený Markdown obsah pro GitHub wiki projektu MetacheckAPI.
 
 ## Soubory
 
-| Soubor | Cilova wiki stranka |
+| Soubor | Cílová wiki stránka |
 | --- | --- |
 | `Home.md` | Home |
 | `Instalace.md` | Instalace |
 | `Konfigurace.md` | Konfigurace |
 | `REST-API.md` | REST API |
 | `Release-1.0.2.md` | MetacheckAPI 1.0.2 |
-| `_Sidebar.md` | Bocni navigace GitHub wiki |
+| `_Sidebar.md` | Boční navigace GitHub wiki |
 
 ## Publikace do GitHub wiki
 
-GitHub wiki je samostatny git repozitar se suffixem `.wiki.git`. Obvykly postup:
+GitHub wiki je samostatný git repozitář se suffixem `.wiki.git`. Obvyklý postup:
 
 ```bash
 git clone git@github.com:<owner>/<repository>.wiki.git
@@ -26,7 +26,6 @@ git commit -m "Add initial MetacheckAPI wiki"
 git push
 ```
 
-Pokud wiki repozitar jeste neexistuje, nejdrive zalozte prvni stranku v GitHub UI v zalozce Wiki. Tim GitHub vytvori wiki repozitar.
+Pokud wiki repozitář ještě neexistuje, nejdříve založte první stránku v GitHub UI v záložce Wiki. Tím GitHub vytvoří wiki repozitář.
 
-Nahled a drobne upravy je vhodne udelat primo ve Wiki rozhrani GitHubu po pushi.
-
+Náhled a drobné úpravy je vhodné udělat přímo ve Wiki rozhraní GitHubu po pushi.

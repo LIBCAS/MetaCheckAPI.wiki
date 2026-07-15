@@ -1,68 +1,74 @@
 # REST API
 
-## Zaklad
+## Základ
 
-REST API je dostupne pod cestou:
+REST API je dostupné pod cestou:
 
 ```text
 /rest/v1
 ```
 
-Pri standardnim lokalnim nasazeni:
+Při standardním lokálním nasazení:
 
 ```text
 http://localhost:8080/metacheck/rest/v1
 ```
 
-Interaktivni dokumentace je dostupna ve Swagger UI:
+Interaktivní dokumentace je dostupná ve Swagger UI:
 
 ```text
 http://localhost:8080/metacheck/swagger/
 ```
 
+Příklad Swagger UI testovací aplikace dostupný zde
+```text
+https://metacheck.inovatika.dev/api/swagger
+```
+
+
 ## Aplikace
 
 | Metoda | Endpoint | Popis |
 | --- | --- | --- |
-| `GET` | `/application` | Vrati zakladni informace o aplikaci a verzi DB schematu. |
-| `GET` | `/application/valuemap` | Vrati ciselniky a konfiguraci editovatelnych metadat. |
-| `GET` | `/application/clientConfig` | Vrati JSON konfiguraci pro klientskou aplikaci. |
+| `GET` | `/application` | Vrátí základní informace o aplikaci a verzi DB schématu. |
+| `GET` | `/application/valuemap` | Vrátí číselníky a konfiguraci editovatelných metadat. |
+| `GET` | `/application/clientConfig` | Vrátí JSON konfiguraci pro klientskou aplikaci. |
 
-Priklad:
+Příklad:
 
 ```bash
 curl http://localhost:8080/metacheck/rest/v1/application
 ```
 
-## Davky
+## Dávky
 
 | Metoda | Endpoint | Popis |
 | --- | --- | --- |
-| `GET` | `/batch/folder?parentFolder=` | Vrati seznam podslozek dostupnych pro zalozeni davky. |
-| `GET` | `/batch/engines` | Vrati seznam Metakat enginu. |
-| `GET` | `/batch` | Vrati seznam davek podle filtru. |
-| `POST` | `/batch` | Zalozi novou davku a zaradi ji ke zpracovani. |
-| `DELETE` | `/batch` | Smaze davky podle zadanych filtru. |
-| `POST` | `/batch/{batchId}/stop` | Zastavi zpracovani davky. |
-| `POST` | `/batch/{batchId}/restart` | Restartuje zpracovani davky. |
+| `GET` | `/batch/folder?parentFolder=` | Vrátí seznam podsložek dostupných pro založení dávky. |
+| `GET` | `/batch/engines` | Vrátí seznam Metakat enginů. |
+| `GET` | `/batch` | Vrátí seznam dávek podle filtru. |
+| `POST` | `/batch` | Založí novou dávku a zařadí ji ke zpracování. |
+| `DELETE` | `/batch` | Smaže dávky podle zadaných filtrů. |
+| `POST` | `/batch/{batchId}/stop` | Zastaví zpracování dávky. |
+| `POST` | `/batch/{batchId}/restart` | Restartuje zpracování dávky. |
 
-### Filtry seznamu davek
+### Filtry seznamu dávek
 
 | Parametr | Popis |
 | --- | --- |
-| `batchId` | ID davky. |
-| `state` | Stav davky. |
-| `folder` | Cast cesty ke slozce davky. |
-| `log` | Cast logu davky. |
-| `proarcBatchId` | ID davky v ProArc. |
-| `createDateFrom`, `createDateTo` | Rozsah data vytvoreni. |
-| `updateDateFrom`, `updateDateTo` | Rozsah data posledni zmeny. |
-| `_startRow` | Offset strankovani. |
-| `_size` | Pocet zaznamu, vychozi 100, maximum 1000. |
-| `_sortBy` | Sloupec razeni. |
-| `_sort` | Smer razeni. |
+| `batchId` | ID dávky. |
+| `state` | Stav dávky. |
+| `folder` | Část cesty ke složce dávky. |
+| `log` | Část logu dávky. |
+| `proarcBatchId` | ID dávky v ProArc. |
+| `createDateFrom`, `createDateTo` | Rozsah data vytvoření. |
+| `updateDateFrom`, `updateDateTo` | Rozsah data poslední změny. |
+| `_startRow` | Offset stránkování. |
+| `_size` | Počet záznamů, výchozí 100, maximum 1000. |
+| `_sortBy` | Sloupec řazení. |
+| `_sort` | Směr řazení. |
 
-Priklad zalozeni davky:
+Příklad založení dávky:
 
 ```bash
 curl -X POST http://localhost:8080/metacheck/rest/v1/batch \
@@ -76,49 +82,48 @@ curl -X POST http://localhost:8080/metacheck/rest/v1/batch \
 
 | Metoda | Endpoint | Popis |
 | --- | --- | --- |
-| `GET` | `/object?batchId=` | Vrati objekty v davce. |
-| `POST` | `/object` | Oznaci davku jako dokoncene editovanou. |
-| `GET` | `/object/metadata?batchId=&pid=` | Vrati metadata konkretniho objektu. |
-| `POST` | `/object/metadata` | Aktualizuje metadata konkretniho objektu. |
-| `GET` | `/object/alto?batchId=&pid=` | Vrati ALTO XML objektu. |
-| `GET` | `/object/image?batchId=&pid=&typ=` | Vrati obraz objektu. |
+| `GET` | `/object?batchId=` | Vrátí objekty v dávce. |
+| `POST` | `/object` | Označí dávku jako dokončeně editovanou. |
+| `GET` | `/object/metadata?batchId=&pid=` | Vrátí metadata konkrétního objektu. |
+| `POST` | `/object/metadata` | Aktualizuje metadata konkrétního objektu. |
+| `GET` | `/object/alto?batchId=&pid=` | Vrátí ALTO XML objektu. |
+| `GET` | `/object/image?batchId=&pid=&typ=` | Vrátí obraz objektu. |
 
-Podporovane hodnoty parametru `typ`:
+Podporované hodnoty parametru `typ`:
 
-| Hodnota | Vysledek |
+| Hodnota | Výsledek |
 | --- | --- |
-| `original` nebo prazdna hodnota | Originalni obraz. |
-| `preview` | Nahled. |
+| `original` nebo prázdná hodnota | Originální obraz. |
+| `preview` | Náhled. |
 | `thumbnail` | Miniatura. |
 
-Priklad nacteni metadat:
+Příklad načtení metadat:
 
 ```bash
 curl "http://localhost:8080/metacheck/rest/v1/object/metadata?batchId=1&pid=uuid:example"
 ```
 
-Priklad ulozeni metadat:
+Příklad uložení metadat:
 
 ```bash
 curl -X POST http://localhost:8080/metacheck/rest/v1/object/metadata \
   -H "Content-Type: application/x-www-form-urlencoded" \
   --data "batchId=1" \
   --data "pid=uuid:example" \
-  --data-urlencode 'metadata={"title":["Novy nazev"]}'
+  --data-urlencode 'metadata={"title":["Nový název"]}'
 ```
 
-## Stavy davky
+## Stavy dávky
 
-Pro cteni objektu a souboru musi byt davka ve stavu:
+Pro čtení objektů a souborů musí být dávka ve stavu:
 
 * `GENERATED`
 * `EDITING`
 * `EDITED`
 
-Pro editaci metadat musi byt davka ve stavu:
+Pro editaci metadat musí být dávka ve stavu:
 
 * `GENERATED`
 * `EDITING`
 
-Po prvni editaci metadat se davka ze stavu `GENERATED` prepne do stavu `EDITING`. Po potvrzeni editace endpointem `POST /object` se `metakat.json` prejmenuje na `metakat_edited.json` a stav davky se nastavi na `EDITED`.
-
+Po první editaci metadat se dávka ze stavu `GENERATED` přepne do stavu `EDITING`. Po potvrzení editace endpointem `POST /object` se `metakat.json` přejmenuje na `metakat_edited.json` a stav dávky se nastaví na `EDITED`.

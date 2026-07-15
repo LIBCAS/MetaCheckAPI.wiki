@@ -2,54 +2,53 @@
 
 ## Novinky
 
-Posledni vydana stabilni verze:
+Poslední vydaná stabilní verze:
 
 * [MetacheckAPI 1.0.2](Release-1.0.2)
 
 ## MetacheckAPI
 
-Strucny popis:
+Stručný popis:
 
-MetacheckAPI je serverova cast aplikace Metacheck. Poskytuje REST API pro pripravu, sledovani a editaci metadat digitalizacnich davek, pracuje s vystupem sluzby Metakat a umoznuje navazujici kontrolu a upravy metadat, ALTO souboru a obrazovych nahledu.
+MetacheckAPI je serverová část aplikace Metacheck. Poskytuje REST API pro přípravu, sledování a editaci metadat digitalizačních dávek, pracuje s výstupem služby Metakat a umožňuje navazující kontrolu a úpravy metadat, ALTO souborů a obrazových náhledů.
 
-## Hlavni funkce
+## Hlavní funkce
 
-* evidence a sprava davek zpracovani,
-* spousteni, zastaveni a restart zpracovani davky,
-* nacitani objektu a metadat z `metakat.json`,
+* evidence a správa dávek zpracování,
+* spouštění, zastavení a restart zpracování dávky,
+* načítání objektů a metadat z `metakat.json`,
 * editace metadat objektu,
-* ziskani ALTO XML a obrazovych souboru pro objekt,
-* vystaveni konfigurace pro klientskou aplikaci,
+* získání ALTO XML a obrazových souborů pro objekt,
+* vystavení konfigurace pro klientskou aplikaci,
 * Swagger dokumentace REST API.
 
-## Rychla navigace
+## Rychlá navigace
 
-| Stranka | Obsah |
+| Stránka | Obsah |
 | --- | --- |
-| [Instalace](Instalace) | Pozadavky, sestaveni WAR balicku a nasazeni do servlet kontejneru. |
-| [Konfigurace](Konfigurace) | `METACHECK_HOME`, `metacheck.cfg`, datasource, Metakat, ProArc a cesty k souborum. |
-| [REST API](REST-API) | Prehled endpointu a zakladni priklady volani. |
-| [MetacheckAPI 1.0.2](Release-1.0.2) | Poznamky k aktualni stabilni verzi. |
+| [Instalace](Instalace) | Požadavky, sestavení WAR balíčku a nasazení do servlet kontejneru. |
+| [Konfigurace](Konfigurace) | `METACHECK_HOME`, `metacheck.cfg`, datasource, Metakat, ProArc a cesty k souborům. |
+| [REST API](REST-API) | Přehled endpointů a základní příklady volání. |
+| [MetacheckAPI 1.0.2](Release-1.0.2) | Poznámky k aktuální stabilní verzi. |
 
 ## Technologie
 
-| Oblast | Pouzito |
+| Oblast | Použito |
 | --- | --- |
 | Runtime | Java 21 |
 | Build | Maven |
-| Balicek | WAR `metacheck.war` |
+| Balíček | WAR `metacheck.war` |
 | REST | Jakarta REST / Jersey |
-| Databaze | PostgreSQL pres JNDI datasource `jdbc/proarc` |
-| Logovani | Log4j 2 |
+| Databáze | PostgreSQL přes JNDI datasource `jdbc/proarc` |
+| Logování | Log4j 2 |
 | Dokumentace API | Swagger UI |
 
-## Zakladni URL
+## Základní URL
 
-Pri standardnim nasazeni pod kontextem `/metacheck`:
+Při standardním nasazení pod kontextem `/metacheck`:
 
 ```text
 http://localhost:8080/metacheck/
 http://localhost:8080/metacheck/swagger/
 http://localhost:8080/metacheck/rest/v1/application
 ```
-

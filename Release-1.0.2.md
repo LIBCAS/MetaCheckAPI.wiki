@@ -2,7 +2,7 @@
 
 ## Stav
 
-Stabilni verze: `1.0.2`
+Stabilní verze: `1.0.2`
 
 Artefakt:
 
@@ -17,19 +17,19 @@ target/metacheck.war
 | Java | 21 |
 | Servlet API | Jakarta Servlet 6 |
 | REST API | Jakarta REST 3.1 / Jersey 3.1 |
-| Databaze | PostgreSQL |
-| Baleni | WAR |
+| Databáze | PostgreSQL |
+| Balení | WAR |
 
-## Hlavni obsah verze
+## Hlavní obsah verze
 
 * REST API pod `/rest/v1`.
 * Swagger UI pod `/swagger/`.
-* Sprava davek pres endpointy `/batch`.
-* Editace metadat objektu pres `/object/metadata`.
-* Ziskani ALTO XML a obrazovych souboru objektu.
-* Konfigurace pres `metacheck.cfg`.
-* Napojeni na Metakat API.
-* Napojeni na ProArc importni slozku a datasource `jdbc/proarc`.
+* Správa dávek přes endpointy `/batch`.
+* Editace metadat objektu přes `/object/metadata`.
+* Získání ALTO XML a obrazových souborů objektu.
+* Konfigurace přes `metacheck.cfg`.
+* Napojení na Metakat API.
+* Napojení na ProArc importní složku a datasource `jdbc/proarc`.
 
 ## Build
 
@@ -37,7 +37,7 @@ target/metacheck.war
 mvn clean package
 ```
 
-## Overeni po nasazeni
+## Ověření po nasazení
 
 ```bash
 curl http://localhost:8080/metacheck/rest/v1/application
@@ -48,4 +48,3 @@ Swagger:
 ```text
 http://localhost:8080/metacheck/swagger/
 ```
-
