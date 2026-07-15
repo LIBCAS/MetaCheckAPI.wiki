@@ -1,6 +1,4 @@
-# Konfigurace
-
-## Umístění konfigurace
+# Umístění konfigurace
 
 Aplikace načítá konfiguraci z adresáře Metacheck. Adresář lze nastavit dvěma způsoby:
 
@@ -17,7 +15,7 @@ metacheck.cfg
 
 Pokud není konfigurační adresář nastaven explicitně, aplikace použije výchozí adresář `.metacheck` v domovském adresáři uživatele.
 
-## Základní konfigurace
+# Základní konfigurace
 
 ```properties
 metacheck.application.name=Metacheck
@@ -29,7 +27,7 @@ metacheck.application.status=running
 | `metacheck.application.name` | Název aplikace vracený v informačním endpointu. |
 | `metacheck.application.status` | Stav aplikace, typicky `running`. |
 
-## ProArc
+# ProArc
 
 ```properties
 proarc.connected=true
@@ -43,7 +41,7 @@ proarc.importFolder=proarc_import
 
 Pokud je `proarc.importFolder` relativní, vyhodnocuje se vzhledem ke složce konkrétní dávky.
 
-## Metakat
+# Metakat
 
 ```properties
 metakat.baseUrl=https://metakat.smart.lib.cas.cz
@@ -59,7 +57,7 @@ metakat.pollTimeoutMs=3600000
 | `metakat.pollIntervalMs` | Interval dotazování na stav zpracování v milisekundách. |
 | `metakat.pollTimeoutMs` | Maximální doba čekání na výsledek zpracování v milisekundách. |
 
-## Přípony souborů
+# Přípony souborů
 
 ```properties
 file.imageExtension=.full.jpg
@@ -79,7 +77,7 @@ Tyto hodnoty určují, jak aplikace překládá zdrojový obraz na ALTO XML, ná
 | ALTO XML | `.xml` |
 | OCR text | `.txt` |
 
-## Metadata podle typu objektu
+# Metadata podle typu objektu
 
 ```properties
 metacheck.elements.article=pageIndexStart, pageIndexEnd, title, author, abstract, keywords
@@ -93,7 +91,7 @@ metacheck.elements.volume=partNumber, partName, dateIssued, startDate, endDate, 
 
 Hodnoty definují pole zobrazovaná nebo editovatelná pro jednotlivé typy objektů.
 
-## Klientská konfigurace
+# Klientská konfigurace
 
 ```properties
 metacheck.client.configPath=./metacheckClient.json
@@ -107,7 +105,7 @@ GET /rest/v1/application/clientConfig
 
 Relativní cesta se vyhodnocuje vůči konfiguračnímu adresáři Metacheck.
 
-## Příklad minimální konfigurace
+# Příklad minimální konfigurace
 
 ```properties
 metacheck.application.name=Metacheck
