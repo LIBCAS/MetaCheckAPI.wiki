@@ -1,6 +1,4 @@
-# Instalace
-
-## Požadavky
+# Požadavky
 
 * Java 21
 * Maven 3.9 nebo kompatibilní verze
@@ -8,7 +6,7 @@
 * PostgreSQL databáze ProArc s rozšiřujícími tabulkami Metacheck
 * dostupná služba Metakat API
 
-## Sestavení aplikace
+# Sestavení aplikace
 
 V kořeni projektu spusťte:
 
@@ -28,7 +26,7 @@ Projekt při buildu vytváří také rozbalenou webovou aplikaci:
 target/metacheck/
 ```
 
-## Nasazení do Tomcatu
+# Nasazení do Tomcatu
 
 1. Zkopírujte `target/metacheck.war` do adresáře `webapps` servlet kontejneru.
 2. Nastavte JNDI datasource `jdbc/proarc`.
@@ -41,7 +39,7 @@ http://localhost:8080/metacheck/
 https://metacheck.inovatika.dev/api/swagger
 ```
 
-## JNDI datasource
+# JNDI datasource
 
 Aplikace očekává datasource:
 
@@ -65,7 +63,7 @@ Příklad konfigurace v Tomcatu:
     maxWaitMillis="10000" />
 ```
 
-## První spuštění
+# První spuštění
 
 Při startu aplikace se podle konfigurace inicializuje adresář Metacheck a připraví se šablona konfiguračního souboru.
 
@@ -78,7 +76,7 @@ Doporučený postup:
 5. Doplňte hodnoty pro Metakat, ProArc a klientskou konfiguraci.
 6. Restartujte aplikaci.
 
-## Ověření instalace
+# Ověření instalace
 
 Základní informace o aplikaci:
 
@@ -92,7 +90,7 @@ Swagger UI:
 http://localhost:8080/metacheck/swagger/
 ```
 
-## Testy
+# Testy
 
 Lokální testy spustíte příkazem:
 
