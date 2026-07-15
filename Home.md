@@ -1,18 +1,16 @@
-# MetacheckAPI
-
-## Novinky
+# Novinky
 
 Poslední vydaná stabilní verze:
 
 * [MetacheckAPI 1.0.2](Release-1.0.2)
 
-## MetacheckAPI
+# MetacheckAPI
 
 Stručný popis:
 
 MetacheckAPI je serverová část aplikace Metacheck. Poskytuje REST API pro přípravu, sledování a editaci metadat digitalizačních dávek, pracuje s výstupem služby Metakat a umožňuje navazující kontrolu a úpravy metadat, ALTO souborů a obrazových náhledů.
 
-## Hlavní funkce
+# Hlavní funkce
 
 * evidence a správa dávek zpracování,
 * spouštění, zastavení a restart zpracování dávky,
@@ -22,7 +20,7 @@ MetacheckAPI je serverová část aplikace Metacheck. Poskytuje REST API pro př
 * vystavení konfigurace pro klientskou aplikaci,
 * Swagger dokumentace REST API.
 
-## Rychlá navigace
+# Rychlá navigace
 
 | Stránka | Obsah |
 | --- | --- |
@@ -31,7 +29,7 @@ MetacheckAPI je serverová část aplikace Metacheck. Poskytuje REST API pro př
 | [REST API](REST-API) | Přehled endpointů a základní příklady volání. |
 | [MetacheckAPI 1.0.2](Release-1.0.2) | Poznámky k aktuální stabilní verzi. |
 
-## Technologie
+# Technologie
 
 | Oblast | Použito |
 | --- | --- |
@@ -43,7 +41,7 @@ MetacheckAPI je serverová část aplikace Metacheck. Poskytuje REST API pro př
 | Logování | Log4j 2 |
 | Dokumentace API | Swagger UI |
 
-## Základní URL
+# Základní URL
 
 Při standardním nasazení pod kontextem `/metacheck`:
 
