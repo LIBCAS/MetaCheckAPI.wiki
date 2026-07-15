@@ -1,6 +1,4 @@
-# REST API
-
-## Základ
+# Základ
 
 REST API je dostupné pod cestou:
 
@@ -21,7 +19,7 @@ http://localhost:8080/metacheck/swagger/
 ```
 
 
-## Aplikace
+# Aplikace
 
 | Metoda | Endpoint | Popis |
 | --- | --- | --- |
@@ -35,7 +33,7 @@ Příklad:
 curl http://localhost:8080/metacheck/rest/v1/application
 ```
 
-## Dávky
+# Dávky
 
 | Metoda | Endpoint | Popis |
 | --- | --- | --- |
@@ -47,7 +45,7 @@ curl http://localhost:8080/metacheck/rest/v1/application
 | `POST` | `/batch/{batchId}/stop` | Zastaví zpracování dávky. |
 | `POST` | `/batch/{batchId}/restart` | Restartuje zpracování dávky. |
 
-### Filtry seznamu dávek
+## Filtry seznamu dávek
 
 | Parametr | Popis |
 | --- | --- |
@@ -73,7 +71,7 @@ curl -X POST http://localhost:8080/metacheck/rest/v1/batch \
   --data "proarcBatchId=123"
 ```
 
-## Objekty a metadata
+# Objekty a metadata
 
 | Metoda | Endpoint | Popis |
 | --- | --- | --- |
@@ -108,7 +106,7 @@ curl -X POST http://localhost:8080/metacheck/rest/v1/object/metadata \
   --data-urlencode 'metadata={"title":["Nový název"]}'
 ```
 
-## Stavy dávky
+# Stavy dávky
 
 Pro čtení objektů a souborů musí být dávka ve stavu:
 
