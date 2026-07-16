@@ -36,7 +36,7 @@ proarc.importFolder=proarc_import
 
 | Vlastnost | Popis |
 | --- | --- |
-| `proarc.connected` | Zapíná režim, kdy aplikace očekává obrazová data ve složce importu ProArc. |
+| `proarc.connected` | Určuje, zda je dávka napojená na ProArc. Pokud je hodnota `true`, obrazová data se hledají v podsložce definované vlastností `proarc.importFolder`. Pokud je hodnota `false`, používá se přímo vybraná složka. |
 | `proarc.importFolder` | Relativní nebo absolutní cesta ke složce s importovanou dávkou. |
 
 Pokud je `proarc.importFolder` relativní, vyhodnocuje se vzhledem ke složce konkrétní dávky.
