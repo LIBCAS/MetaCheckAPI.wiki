@@ -47,21 +47,72 @@ Aplikace očekává datasource:
 java:comp/env/jdbc/proarc
 ```
 
-Příklad konfigurace v Tomcatu:
+PostgreSQL JDBC driver musí být dostupný v Tomcatu, typicky v adresáři `lib`.
+
+Příklad globálního datasource v `conf/server.xml`. Hodnotu `Resource` vložte do existující sekce `GlobalNamingResources`:
 
 ```xml
-<Resource
-    name="jdbc/proarc"
-    auth="Container"
-    type="javax.sql.DataSource"
-    driverClassName="org.postgresql.Driver"
-    url="jdbc:postgresql://localhost:5432/proarc"
-    username="proarc"
-    password="changeit"
-    maxTotal="20"
-    maxIdle="10"
-    maxWaitMillis="10000" />
+<GlobalNamingResources>
+    <Resource
+        name="jdbc/proarc"
+        auth="Container"
+        type="javax.sql.DataSource"
+        driverClassName="org.postgresql.Driver"
+        url="jdbc:postgresql://localhost:5432/proarc"
+        username="proarc"
+        password="changeit"
+        maxTotal="20"
+        maxIdle="10"
+        maxWaitMillis="10000" />
+</GlobalNamingResources>
 ```
+
+Příklad napojení aplikace v `conf/Catalina/localhost/metacheck.xml`:
+
+```xml
+<Context>
+    <ResourceLink
+        name="jdbc/proarc"
+        global="jdbc/proarc"
+        type="javax.sql.DataSource" />
+</Context>
+```
+
+Alternativně lze datasource definovat přímo v kontextu aplikace:
+
+```xml
+<Context>
+    <Resource
+        name="jdbc/proarc"
+        auth="Container"
+        type="javax.sql.DataSource"
+        driverClassName="org.postgresql.Driver"
+        url="jdbc:postgresql://localhost:5432/proarc"
+        username="proarc"
+        password="changeit"
+        maxTotal="20"
+        maxIdle="10"
+        maxWaitMillis="10000" />
+</Context>
+```
+
+Hodnoty `url`, `username` a `password` upravte podle provozní databáze.
+
+# Nastavení konfiguračního adresáře v Tomcatu
+
+Doporučené nastavení přes JVM parametr v `bin/setenv.sh`:
+
+```bash
+CATALINA_OPTS="$CATALINA_OPTS -Dmetacheck.home=/opt/metacheck"
+```
+
+Na Windows v `bin/setenv.bat`:
+
+```bat
+set "CATALINA_OPTS=%CATALINA_OPTS% -Dmetacheck.home=C:\metacheck"
+```
+
+Alternativně lze použít proměnnou prostředí `METACHECK_HOME`.
 
 # První spuštění
 

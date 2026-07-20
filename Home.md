@@ -24,9 +24,14 @@ MetacheckAPI je serverová část aplikace Metacheck. Poskytuje REST API pro př
 
 | Stránka | Obsah |
 | --- | --- |
+| [Quick Start](Quick-Start) | Instalace od nuly v nejkratším možném postupu. |
 | [Instalace](Instalace) | Požadavky, sestavení WAR balíčku a nasazení do servlet kontejneru. |
 | [Konfigurace](Konfigurace) | `METACHECK_HOME`, `metacheck.cfg`, datasource, Metakat, ProArc a cesty k souborům. |
+| [Architektura](Architektura) | Přehled komponent, vazeb a toku zpracování dávky. |
 | [REST API](REST-API) | Přehled endpointů a základní příklady volání. |
+| [Troubleshooting](Troubleshooting) | Řešení nejčastějších problémů při instalaci a provozu. |
+| [Upgrade Guide](Upgrade-Guide) | Doporučený postup aktualizace, ověření a rollbacku. |
+| [Provozní příručka](Provozni-prirucka) | Logy, zálohy, monitoring a provozní checklist. |
 
 # Technologie
 

@@ -127,3 +127,33 @@ file.ocrExtension=.txt
 
 metacheck.client.configPath=./metacheckClient.json
 ```
+
+# Příklad provozní konfigurace
+
+```properties
+# Aplikace
+metacheck.application.name=Metacheck
+metacheck.application.status=running
+
+# Integrace ProArc
+proarc.connected=true
+proarc.importFolder=proarc_import
+
+# Integrace Metakat
+metakat.baseUrl=https://metakat.example.org
+metakat.apiKey=CHANGE_ME
+metakat.pollIntervalMs=10000
+metakat.pollTimeoutMs=3600000
+
+# Soubory v dávce
+file.imageExtension=.full.jpg
+file.previewExtension=.preview.jpg
+file.thumbnailExtension=.thumb.jpg
+file.altoExtension=.xml
+file.ocrExtension=.txt
+
+# Konfigurace klientské aplikace
+metacheck.client.configPath=./metacheckClient.json
+```
+
+Konfigurační soubor ukládejte mimo WAR balíček, typicky do `/opt/metacheck/metacheck.cfg`. Před změnou konfigurace si uložte kopii aktuálního souboru a po změně restartujte aplikaci.
