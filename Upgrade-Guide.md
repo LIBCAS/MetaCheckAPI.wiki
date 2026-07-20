@@ -1,6 +1,6 @@
 # Upgrade Guide
 
-Upgrade MetacheckAPI je primárně výměna WAR balíčku a ověření kompatibility konfigurace, databáze a externích služeb.
+Upgrade MetacheckAPI je primárně výměna WAR balíčku a ověření kompatibility konfigurace, databáze a externích služeb. Databázové schéma MetacheckAPI si aplikace spravuje sama; při nasazení novější verze provede případný upgrade schématu automaticky.
 
 # Před upgradem
 
@@ -18,7 +18,7 @@ Upgrade MetacheckAPI je primárně výměna WAR balíčku a ověření kompatibi
 3. Nahraďte původní WAR balíček novou verzí.
 4. Pokud Tomcat ponechává rozbalený adresář aplikace, odstraňte jen rozbalenou kopii stejného kontextu podle interního provozního postupu.
 5. Spusťte Tomcat.
-6. Sledujte aplikační log a log Tomcatu.
+6. Sledujte aplikační log a log Tomcatu, včetně případné automatické inicializace nebo aktualizace databázového schématu.
 7. Ověřte endpoint `/rest/v1/application`.
 8. Ověřte Swagger UI.
 9. Ověřte práci s testovací dávkou.
@@ -53,7 +53,7 @@ Pokud se upgrade nepodaří:
 4. Spusťte Tomcat.
 5. Ověřte `/rest/v1/application` a základní práci s dávkami.
 
-Rollback databáze provádějte jen podle provozních pravidel daného prostředí. Pokud nová verze změnila databázové schéma, musí být rollback databáze součástí připraveného plánu.
+Rollback databáze provádějte jen podle provozních pravidel daného prostředí. Pokud nová verze automaticky povýšila databázové schéma, musí být rollback databáze součástí připraveného plánu.
 
 # Upgrade z 1.0.2 na 1.0.3
 

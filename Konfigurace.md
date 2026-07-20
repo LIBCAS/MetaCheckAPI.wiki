@@ -15,6 +15,16 @@ metacheck.cfg
 
 Pokud není konfigurační adresář nastaven explicitně, aplikace použije výchozí adresář `.metacheck` v domovském adresáři uživatele.
 
+# Uživatelská data
+
+Do adresáře `METACHECK_HOME` je potřeba nalinkovat adresáře uživatelů, ve kterých jsou uložená uživatelská data.
+
+Pokud je MetacheckAPI napojené na ProArc, nalinkujte do `METACHECK_HOME` celý adresář `users` z ProArc. Pokud MetacheckAPI na ProArc napojené není, nalinkujte jednotlivé složky, ve kterých budou uživatelská data uložena.
+
+# Databázové schéma
+
+Databázové schéma MetacheckAPI se při prvním spuštění inicializuje automaticky. Při nasazení novější verze aplikace se případný upgrade schématu na vyšší verzi provede také automaticky.
+
 # Základní konfigurace
 
 ```properties

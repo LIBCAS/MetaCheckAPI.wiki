@@ -3,7 +3,7 @@
 * Java 21
 * Maven 3.9 nebo kompatibilní verze
 * servlet kontejner s podporou Jakarta Servlet 6, např. Tomcat 10.1+
-* PostgreSQL databáze ProArc s rozšiřujícími tabulkami Metacheck
+* PostgreSQL databáze dostupná přes JNDI datasource
 * dostupná služba Metakat API
 
 # Sestavení aplikace
@@ -31,8 +31,9 @@ target/metacheck/
 1. Zkopírujte `target/metacheck.war` do adresáře `webapps` servlet kontejneru.
 2. Nastavte JNDI datasource `jdbc/proarc`.
 3. Nastavte konfigurační adresář pomocí `METACHECK_HOME` nebo JVM parametru `-Dmetacheck.home`.
-4. Spusťte nebo restartujte servlet kontejner.
-5. Ověřte dostupnost aplikace:
+4. Do adresáře `METACHECK_HOME` nalinkujte uživatelské adresáře s daty.
+5. Spusťte nebo restartujte servlet kontejner.
+6. Ověřte dostupnost aplikace:
 
 ```text
 http://localhost:8080/metacheck/
@@ -117,15 +118,17 @@ Alternativně lze použít proměnnou prostředí `METACHECK_HOME`.
 # První spuštění
 
 Při startu aplikace se podle konfigurace inicializuje adresář Metacheck a připraví se šablona konfiguračního souboru.
+Databázové schéma MetacheckAPI se inicializuje automaticky. Pokud je při nasazení novější verze potřeba databázové schéma povýšit, provede aplikace upgrade schématu také automaticky.
 
 Doporučený postup:
 
 1. Vytvořte konfigurační adresář, např. `/opt/metacheck`.
 2. Nastavte `METACHECK_HOME=/opt/metacheck`.
-3. Spusťte aplikaci.
-4. Zkontrolujte soubor `metacheck.cfg`.
-5. Doplňte hodnoty pro Metakat, ProArc a klientskou konfiguraci.
-6. Restartujte aplikaci.
+3. Nalinkujte do něj uživatelské adresáře s daty.
+4. Spusťte aplikaci.
+5. Zkontrolujte soubor `metacheck.cfg`.
+6. Doplňte hodnoty pro Metakat, ProArc a klientskou konfiguraci.
+7. Restartujte aplikaci.
 
 # Ověření instalace
 

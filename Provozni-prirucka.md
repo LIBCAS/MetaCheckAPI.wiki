@@ -40,6 +40,7 @@ Zálohovat je vhodné:
 | `METACHECK_HOME` | Před každou změnou konfigurace a před upgradem. |
 | WAR balíček | Uložit aktuálně nasazenou verzi kvůli rollbacku. |
 | Importní data | Podle pravidel digitalizačního workflow a kapacity úložiště. |
+| Uživatelská data | Zálohovat podle skutečného umístění nalinkovaných adresářů. |
 
 # Monitoring
 
@@ -82,10 +83,12 @@ Po změně konfigurace restartujte aplikaci a zkontrolujte logy.
 
 1. WAR je nasazený pod očekávaným kontextem.
 2. `METACHECK_HOME` ukazuje na správný adresář.
-3. `metacheck.cfg` obsahuje hodnoty pro dané prostředí.
-4. JNDI datasource `jdbc/proarc` je dostupný.
-5. Metakat API je dostupné ze serveru aplikace.
-6. Importní složky jsou čitelné uživatelem Tomcatu.
-7. `/rest/v1/application` vrací odpověď.
-8. `/swagger/` je dostupný.
-9. Testovací dávka projde očekávaným workflow.
+3. V `METACHECK_HOME` jsou nalinkované uživatelské adresáře s daty.
+4. `metacheck.cfg` obsahuje hodnoty pro dané prostředí.
+5. JNDI datasource `jdbc/proarc` je dostupný.
+6. Databázové schéma se inicializovalo nebo aktualizovalo bez chyby.
+7. Metakat API je dostupné ze serveru aplikace.
+8. Importní složky jsou čitelné uživatelem Tomcatu.
+9. `/rest/v1/application` vrací odpověď.
+10. `/swagger/` je dostupný.
+11. Testovací dávka projde očekávaným workflow.
