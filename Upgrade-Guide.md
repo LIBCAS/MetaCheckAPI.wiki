@@ -55,10 +55,6 @@ Pokud se upgrade nepodaří:
 
 Rollback databáze provádějte jen podle provozních pravidel daného prostředí. Pokud nová verze automaticky povýšila databázové schéma, musí být rollback databáze součástí připraveného plánu.
 
-# Upgrade z 1.0.2 na 1.0.3
-
-Verze `1.0.3` přidává práci se souborem `packageInfo.json` při zpracování dávky a aktualizuje Swagger/OpenAPI specifikaci.
-
 Při upgradu ověřte:
 
 * zda dávkové složky mohou obsahovat `packageInfo.json`,
