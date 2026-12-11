@@ -2,7 +2,7 @@
 
 Poslední vydaná stabilní verze:
 
-* [MetacheckAPI 1.0.3](Release/Release-1.0.3)
+* [MetacheckAPI 1.0.6](Release/Release-1.0.6)
 
 # MetacheckAPI
 
