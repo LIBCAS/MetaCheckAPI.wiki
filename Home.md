@@ -2,7 +2,7 @@
 
 Poslední vydaná stabilní verze:
 
-* [MetacheckAPI 1.0.6](Release/Release-1.0.6)
+* [MetacheckAPI 1.0.6](https://github.com/LIBCAS/MetaCheckAPI/releases/tag/v1.0.6)
 
 # MetacheckAPI
 
